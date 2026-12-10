@@ -614,7 +614,7 @@ rec {
       };
       "meta-signal-belief-nexus" = rec {
         crateName = "meta-signal-belief-nexus";
-        version = "1.1.0";
+        version = "1.2.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_belief_nexus";
@@ -1286,13 +1286,13 @@ rec {
       };
       "signal-belief-nexus" = rec {
         crateName = "signal-belief-nexus";
-        version = "1.0.0";
+        version = "0.6.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-belief-nexus";
-          rev = "c8542d3ac380130190f3d2592b9c1c2f342e3ffa";
-          sha256 = "1z9ikhh62hq75pybj57dhc5pwsz9vqdmjy7c82plnk30wi88wvk7";
+          rev = "f313c09a105fa254a2f2faec1c1e0ce446d2353d";
+          sha256 = "1jc4nd8lr3bjfbc7rk24b21ixviidrmx8hmdhg009yppiczwnaws";
         };
         libName = "signal_belief_nexus";
         dependencies = [

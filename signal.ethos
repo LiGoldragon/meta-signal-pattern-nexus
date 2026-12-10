@@ -1,7 +1,7 @@
 Signal
 [ :signal_belief_nexus:[ PeerList RelativePath ExecutablePath
                           Harness Kind Placement ]
-  :translator:[ Caller ] ]                           ; imports
+  :translator:[ Caller PeerBinding PeerId ] ]       ; imports
 [ Configure.ConfigureRequest ]                       ; inputs: set one field; an expected revision makes it conditional
 [ Configured.ConfiguredState                         ; outputs: the one coherent configuration revision
   ConfigureRefused.ConfigurationRefusal ]
@@ -35,7 +35,8 @@ Signal
   PlacementDefault.{ Kind Placement }
   Set.[ RepositoryPolling.Timeout
         SubscriberCapacity.Integer
-        OrdinaryPeers.PeerList
+        Peer.PeerBinding                             ; a peer admitted to Furnish, or its binding replaced
+        RemovePeer.PeerId                            ; a peer no longer admitted
         MetaPeers.PeerList
         HarnessLayout
         PlacementDefault

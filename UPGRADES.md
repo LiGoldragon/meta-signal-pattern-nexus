@@ -1,5 +1,14 @@
 # Upgrades
 
+## 1.1.0 to 1.2.0 — a peer is admitted or removed one at a time; signal-belief-nexus 0.6.0
+
+`Set.OrdinaryPeers.PeerList` leaves the contract. A peer is admitted to
+Furnish by `Set.Peer.PeerBinding`, which replaces the binding a peer of that
+id held, and removed by `Set.RemovePeer.PeerId`, one value at a time, as
+vision:belief-nexus:0's Set has it; both address the `OrdinaryPeers`
+setting. The contract pins signal-belief-nexus 0.6.0 (f313c09), whose module
+names hold their version. The archived `Set` changes; none was deployed.
+
 ## 1.1.0 — AllowedNexusPeers leaves the settings
 
 `AllowedNexusPeers` leaves `SettingName` and `Set`. The translator admits its paired Nexus through

@@ -159,7 +159,8 @@ pub struct PlacementDefault {
 pub enum Set {
     RepositoryPolling(Timeout),
     SubscriberCapacity(i64),
-    OrdinaryPeers(signal_belief_nexus::PeerList),
+    Peer(translator::PeerBinding),
+    RemovePeer(translator::PeerId),
     MetaPeers(signal_belief_nexus::PeerList),
     HarnessLayout(HarnessLayout),
     PlacementDefault(PlacementDefault),

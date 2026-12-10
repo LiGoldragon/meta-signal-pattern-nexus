@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-belief-nexus"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "datom-codec",
  "protos",
@@ -378,8 +378,8 @@ dependencies = [
 
 [[package]]
 name = "signal-belief-nexus"
-version = "1.0.0"
-source = "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=c8542d3ac380130190f3d2592b9c1c2f342e3ffa#c8542d3ac380130190f3d2592b9c1c2f342e3ffa"
+version = "0.6.0"
+source = "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=f313c09a105fa254a2f2faec1c1e0ce446d2353d#f313c09a105fa254a2f2faec1c1e0ce446d2353d"
 dependencies = [
  "datom-codec",
  "protos",

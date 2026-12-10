@@ -156,10 +156,17 @@ mod text {
             },
         };
         assert_eq!(
-            read::<Input>("Configure.{ None OrdinaryPeers.[ { flow { 1000 42 } } ] }"),
+            read::<Input>("Configure.{ None Peer.{ flow { 1000 42 } } }"),
             Input::Configure(ConfigureRequest {
                 configuration_revision_option: None,
-                set: Set::OrdinaryPeers(signal_belief_nexus::PeerList(vec![peer])),
+                set: Set::Peer(peer),
+            })
+        );
+        assert_eq!(
+            read::<Input>("Configure.{ None RemovePeer.flow }"),
+            Input::Configure(ConfigureRequest {
+                configuration_revision_option: None,
+                set: Set::RemovePeer(translator::PeerId("flow".into())),
             })
         );
     }
