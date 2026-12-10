@@ -1,5 +1,11 @@
 # Upgrades
 
+## 1.3.1 to 1.3.2 — the plain test build is clean
+
+`CurrentConfiguration` is imported only where the Datom text tests use it, so
+the test build without the `datom` feature has no unused import under
+`-D warnings`. The contract is unchanged.
+
 ## 1.3.0 to 1.3.1 — on build-base main
 
 The flake's base moves to build-base main (4c0fca6), which keeps no shared

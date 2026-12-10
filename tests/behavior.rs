@@ -2,8 +2,8 @@
 
 use meta_signal_belief_nexus::{
     Budget, ByteLimit, ConfigurationRefusal, ConfigurationRevision, ConfigureRequest,
-    ConfiguredState, CurrentConfiguration, DepthLimit, Input, Keeper, NodeLimit, Output, Readiness,
-    Set, SettingAddress, SettingName, SocketPath, Timeout,
+    ConfiguredState, DepthLimit, Input, Keeper, NodeLimit, Output, Readiness, Set, SettingAddress,
+    SettingName, SocketPath, Timeout,
 };
 use rkyv::rancor::Error;
 use signal::{ByteViewable, Restorable, Signal, Signalizable};
@@ -105,6 +105,7 @@ fn scalar_wrappers_archive_to_the_bytes_of_plain_scalars() {
 mod text {
     use super::*;
     use datom_codec::{Actualizing, Budget as ReadBudget, Composing, Datomizable, Potential};
+    use meta_signal_belief_nexus::CurrentConfiguration;
     use protos::{Protosizable, ReaderBudget, Textualizable};
 
     fn written<T: Datomizable>(value: &T) -> String {
