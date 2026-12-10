@@ -1,5 +1,12 @@
 # Upgrades
 
+## 1.3.0 to 1.3.1 — on build-base main
+
+The flake's base moves to build-base main (4c0fca6), which keeps no shared
+crate version or feature sets; the gate's `crate-versions` and
+`crate-features` checks, which refused signal-belief-nexus 0.6.0, are gone.
+The contract is unchanged.
+
 ## 1.2.0 to 1.3.0 — no polling setting; the configuration is read back
 
 `Set.RepositoryPolling` and `SettingName.RepositoryPolling` leave the
