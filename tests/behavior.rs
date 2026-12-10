@@ -2,8 +2,8 @@
 
 use meta_signal_belief_nexus::{
     Budget, ByteLimit, ConfigurationRefusal, ConfigurationRevision, ConfigureRequest,
-    ConfiguredState, DepthLimit, Input, Keeper, NodeLimit, Output, Readiness, Set, SettingAddress,
-    SettingName, SocketPath, Timeout,
+    ConfiguredState, CurrentConfiguration, DepthLimit, Input, Keeper, NodeLimit, Output, Readiness,
+    Set, SettingAddress, SettingName, SocketPath, Timeout,
 };
 use rkyv::rancor::Error;
 use signal::{ByteViewable, Restorable, Signal, Signalizable};
@@ -55,7 +55,7 @@ fn refused() -> Output {
 fn queries_and_responses_restore_through_validated_signal() {
     for set in [
         Set::TextBudget(budget()),
-        Set::RepositoryPolling(Timeout(5)),
+        Set::NexusTransportTimeout(Timeout(5)),
         Set::OutputLimit(ByteLimit(4096)),
         Set::NexusSocket(SocketPath("/run/belief/nexus.sock".into())),
     ] {
@@ -127,7 +127,7 @@ mod text {
     fn queries_and_responses_round_trip_through_text() {
         for set in [
             Set::TextBudget(budget()),
-            Set::RepositoryPolling(Timeout(5)),
+            Set::NexusTransportTimeout(Timeout(5)),
             Set::NexusSocket(SocketPath("/run/belief/nexus.sock".into())),
         ] {
             let query = configure(set.clone());
@@ -142,12 +142,22 @@ mod text {
     #[test]
     fn the_configures_metaflow_writes_are_read_as_they_were() {
         assert_eq!(
-            read::<Input>("Configure.{ None RepositoryPolling.211 }"),
+            read::<Input>("Configure.{ None SubscriberCapacity.211 }"),
             Input::Configure(ConfigureRequest {
                 configuration_revision_option: None,
-                set: Set::RepositoryPolling(Timeout(211)),
+                set: Set::SubscriberCapacity(211),
             })
         );
+        assert_eq!(read::<Input>("Observe"), Input::Observe);
+        let observed = Output::Observed(CurrentConfiguration {
+            configuration_revision: ConfigurationRevision(3),
+            set_vector: vec![
+                Set::SubscriberCapacity(2),
+                Set::NexusTransportTimeout(Timeout(70)),
+            ],
+            readiness: Readiness::Ready,
+        });
+        assert_eq!(read::<Output>(&written(&observed)), observed);
         let peer = translator::PeerBinding {
             peer_id: translator::PeerId("flow".into()),
             peer_identity: translator::PeerIdentity {

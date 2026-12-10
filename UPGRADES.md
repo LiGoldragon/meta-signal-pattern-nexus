@@ -1,5 +1,15 @@
 # Upgrades
 
+## 1.2.0 to 1.3.0 — no polling setting; the configuration is read back
+
+`Set.RepositoryPolling` and `SettingName.RepositoryPolling` leave the
+contract: the Nexus watches its repositories and is told when one moves, so
+it keeps no polling interval. `Observe` reads the configuration back on the
+meta socket, answered `Observed.CurrentConfiguration`, `CurrentConfiguration.{
+ConfigurationRevision ⟦ Set ⟧ Readiness }`: every value set, each as the `Set`
+that sets it, as vision:nexus:0 asks of every person-set value. The archived
+`Set`, `SettingName`, `Input` and `Output` change; none was deployed.
+
 ## 1.1.0 to 1.2.0 — a peer is admitted or removed one at a time; signal-belief-nexus 0.6.0
 
 `Set.OrdinaryPeers.PeerList` leaves the contract. A peer is admitted to

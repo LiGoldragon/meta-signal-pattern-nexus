@@ -2,12 +2,14 @@ Signal
 [ :signal_belief_nexus:[ PeerList RelativePath ExecutablePath
                           Harness Kind Placement ]
   :translator:[ Caller PeerBinding PeerId ] ]       ; imports
-[ Configure.ConfigureRequest ]                       ; inputs: set one field; an expected revision makes it conditional
+[ Configure.ConfigureRequest                         ; inputs: set one field; an expected revision makes it conditional
+  Observe ]                                          ;   or read the configuration back
 [ Configured.ConfiguredState                         ; outputs: the one coherent configuration revision
-  ConfigureRefused.ConfigurationRefusal ]
+  ConfigureRefused.ConfigurationRefusal
+  Observed.CurrentConfiguration ]
 [ Keeper.[ Nexus Translator ]                        ; types
   ConfigurationRevision.Integer
-  SettingName.[ RepositoryPolling SubscriberCapacity OrdinaryPeers MetaPeers HarnessLayouts PlacementDefaults GenerationRetention
+  SettingName.[ SubscriberCapacity OrdinaryPeers MetaPeers HarnessLayouts PlacementDefaults GenerationRetention
                 NexusFrameCapacity NexusTransportTimeout NexusSocket MetaNexusSocket
                 CallTimeout OutputLimit TextBudget TranslatorFrameCapacity
                 TranslatorTransportTimeout GitExecutable ]
@@ -33,8 +35,7 @@ Signal
             InstructionsSetting InstructionsFile SkillsDirectory }
   HarnessLayout.{ Harness Layout }
   PlacementDefault.{ Kind Placement }
-  Set.[ RepositoryPolling.Timeout
-        SubscriberCapacity.Integer
+  Set.[ SubscriberCapacity.Integer
         Peer.PeerBinding                             ; a peer admitted to Furnish, or its binding replaced
         RemovePeer.PeerId                            ; a peer no longer admitted
         MetaPeers.PeerList
@@ -54,6 +55,7 @@ Signal
   ConfigureRequest.{ Option<ConfigurationRevision> Set } ; None is unconditional; Some is compare-and-set
   ConfiguredState.{ Set Keeper ConfigurationRevision Readiness }
   TranslatorConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }
+  CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness } ; every value set, each as the Set that sets it
   Invalid.{ Keeper SettingAddress String }
   StaleRevision.{ Option<ConfigurationRevision> ConfigurationRevision }
   ConfigurationRefusal.[ Invalid

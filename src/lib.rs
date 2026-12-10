@@ -22,7 +22,6 @@ pub struct ConfigurationRevision(pub i64);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum SettingName {
-    RepositoryPolling,
     SubscriberCapacity,
     OrdinaryPeers,
     MetaPeers,
@@ -157,7 +156,6 @@ pub struct PlacementDefault {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Set {
-    RepositoryPolling(Timeout),
     SubscriberCapacity(i64),
     Peer(translator::PeerBinding),
     RemovePeer(translator::PeerId),
@@ -203,6 +201,14 @@ pub struct TranslatorConfiguration {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct CurrentConfiguration {
+    pub configuration_revision: ConfigurationRevision,
+    pub set_vector: alloc::vec::Vec<Set>,
+    pub readiness: Readiness,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Invalid {
     pub keeper: Keeper,
     pub setting_address: SettingAddress,
@@ -229,6 +235,7 @@ pub enum ConfigurationRefusal {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Input {
     Configure(ConfigureRequest),
+    Observe,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -236,6 +243,7 @@ pub enum Input {
 pub enum Output {
     Configured(ConfiguredState),
     ConfigureRefused(ConfigurationRefusal),
+    Observed(CurrentConfiguration),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
@@ -244,6 +252,7 @@ pub trait Answering {
         &self,
         configure_request: &ConfigureRequest,
     ) -> core::result::Result<ConfiguredState, Output>;
+    fn observe(&self) -> core::result::Result<ConfigurationRefusal, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -259,6 +268,9 @@ impl Answerable for Input {
                 nexus
                     .configure(carried)
                     .map_or_else(|refusal| refusal, Output::Configured)
+            }
+            Input::Observe => {
+                nexus.observe().map_or_else(|refusal| refusal, Output::ConfigureRefused)
             }
         }
     }
