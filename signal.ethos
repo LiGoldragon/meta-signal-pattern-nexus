@@ -9,18 +9,10 @@ Signal
   ConfigureRefused.ConfigurationRefusal ]
 [ ConfigurationRevision.Integer                      ; types
   SettingName.[ SubscriberCapacity OrdinaryPeers MetaPeers HarnessLayouts PlacementDefaults GenerationRetention
-                NexusFrameCapacity NexusTransportTimeout NexusSocket MetaNexusSocket
-                CallTimeout OutputLimit TextBudget TranslatorFrameCapacity
-                TranslatorTransportTimeout GitExecutable ]
+                GitExecutable ]
   SettingKey.[ Harness Kind ]                         ; the key of a setting kept per harness or per kind
   SettingAddress.{ SettingName Option<SettingKey> }   ; one setting: its name and, where it has one, its key
   Readiness.[ Awaiting.⟦ SettingAddress ⟧ Ready ]
-  Timeout.Integer
-  ByteLimit.Integer
-  NodeLimit.Integer
-  DepthLimit.Integer
-  Budget.{ NodeLimit DepthLimit }
-  SocketPath.String
   OwnedRoot.RelativePath
   GenerationsDirectory.RelativePath
   CurrentLink.RelativePath
@@ -41,19 +33,9 @@ Signal
         HarnessLayout
         PlacementDefault
         GenerationRetention.RetentionPolicy
-        NexusFrameCapacity.ByteLimit
-        NexusTransportTimeout.Timeout
-        NexusSocket.SocketPath
-        MetaNexusSocket.SocketPath
-        CallTimeout.Timeout
-        OutputLimit.ByteLimit
-        TextBudget.Budget
-        TranslatorFrameCapacity.ByteLimit
-        TranslatorTransportTimeout.Timeout
-        GitExecutable.ExecutablePath ]
+        GitExecutable.ExecutablePath ]                ; the Git the translator runs, carried in each emission
   ConfigureRequest.{ Option<ConfigurationRevision> Set } ; None is unconditional; Some is compare-and-set
   ConfiguredState.{ Set ConfigurationRevision Readiness }
-  TranslatorConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }
   CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness } ; every value set, each as the Set that sets it
   Invalid.{ SettingAddress String }
   StaleRevision.{ Option<ConfigurationRevision> ConfigurationRevision }

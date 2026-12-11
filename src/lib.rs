@@ -27,15 +27,6 @@ pub enum SettingName {
     HarnessLayouts,
     PlacementDefaults,
     GenerationRetention,
-    NexusFrameCapacity,
-    NexusTransportTimeout,
-    NexusSocket,
-    MetaNexusSocket,
-    CallTimeout,
-    OutputLimit,
-    TextBudget,
-    TranslatorFrameCapacity,
-    TranslatorTransportTimeout,
     GitExecutable,
 }
 #[rustfmt::skip]
@@ -68,51 +59,6 @@ pub enum Readiness {
     Awaiting(alloc::vec::Vec<SettingAddress>),
     Ready,
 }
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Timeout(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct ByteLimit(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct NodeLimit(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct DepthLimit(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Budget {
-    pub node_limit: NodeLimit,
-    pub depth_limit: DepthLimit,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct SocketPath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -228,15 +174,6 @@ pub enum Set {
     HarnessLayout(HarnessLayout),
     PlacementDefault(PlacementDefault),
     GenerationRetention(RetentionPolicy),
-    NexusFrameCapacity(ByteLimit),
-    NexusTransportTimeout(Timeout),
-    NexusSocket(SocketPath),
-    MetaNexusSocket(SocketPath),
-    CallTimeout(Timeout),
-    OutputLimit(ByteLimit),
-    TextBudget(Budget),
-    TranslatorFrameCapacity(ByteLimit),
-    TranslatorTransportTimeout(Timeout),
     GitExecutable(signal_belief_nexus::ExecutablePath),
 }
 #[rustfmt::skip]
@@ -258,17 +195,6 @@ pub struct ConfigureRequest {
 pub struct ConfiguredState {
     pub set: Set,
     pub configuration_revision: ConfigurationRevision,
-    pub readiness: Readiness,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct TranslatorConfiguration {
-    pub configuration_revision: ConfigurationRevision,
-    pub set_vector: alloc::vec::Vec<Set>,
     pub readiness: Readiness,
 }
 #[rustfmt::skip]

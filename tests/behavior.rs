@@ -1,18 +1,15 @@
 //! The meta contract as a wire and as Datom text, through its public API.
 
 use meta_signal_belief_nexus::{
-    Budget, ByteLimit, ConfigurationRefusal, ConfigurationRevision, ConfigureRequest,
-    ConfiguredState, DepthLimit, Input, Invalid, NodeLimit, Output, Readiness, Set, SettingAddress,
-    SettingName, SocketPath, Timeout,
+    ConfigurationRefusal, ConfigurationRevision, ConfigureRequest, ConfiguredState, Input, Invalid,
+    Output, PositiveInteger, Readiness, RetentionPolicy, Set, SettingAddress, SettingName,
 };
 use rkyv::rancor::Error;
 use signal::{ByteViewable, Restorable, Signal, Signalizable};
+use signal_belief_nexus::ExecutablePath;
 
-fn budget() -> Budget {
-    Budget {
-        node_limit: NodeLimit(64),
-        depth_limit: DepthLimit(8),
-    }
+fn git() -> Set {
+    Set::GitExecutable(ExecutablePath("/run/current-system/sw/bin/git".into()))
 }
 
 fn configure(set: Set) -> Input {
@@ -28,11 +25,11 @@ fn configured(set: Set) -> Output {
         configuration_revision: ConfigurationRevision(4),
         readiness: Readiness::Awaiting(vec![
             SettingAddress {
-                setting_name: SettingName::TextBudget,
+                setting_name: SettingName::MetaPeers,
                 setting_key_option: None,
             },
             SettingAddress {
-                setting_name: SettingName::NexusSocket,
+                setting_name: SettingName::GitExecutable,
                 setting_key_option: None,
             },
         ]),
@@ -53,20 +50,19 @@ fn refused() -> Output {
 fn invalid() -> Output {
     Output::ConfigureRefused(ConfigurationRefusal::Invalid(Invalid {
         setting_address: SettingAddress {
-            setting_name: SettingName::NexusSocket,
+            setting_name: SettingName::SubscriberCapacity,
             setting_key_option: None,
         },
-        string: "empty socket path".into(),
+        string: "must be positive".into(),
     }))
 }
 
 #[test]
 fn queries_and_responses_restore_through_validated_signal() {
     for set in [
-        Set::TextBudget(budget()),
-        Set::NexusTransportTimeout(Timeout(5)),
-        Set::OutputLimit(ByteLimit(4096)),
-        Set::NexusSocket(SocketPath("/run/belief/nexus.sock".into())),
+        Set::SubscriberCapacity(64),
+        Set::GenerationRetention(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
+        git(),
     ] {
         let query = configure(set.clone());
         let archived = query.signalize().expect("archive query");
@@ -125,17 +121,8 @@ fn the_generated_observe_operation_answers_with_the_current_configuration() {
 
 #[test]
 fn scalar_wrappers_archive_to_the_bytes_of_plain_scalars() {
-    #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize)]
-    struct PlainBudget {
-        node_limit: i64,
-        depth_limit: i64,
-    }
-    let new = rkyv::to_bytes::<Error>(&budget()).expect("archive budget");
-    let old = rkyv::to_bytes::<Error>(&PlainBudget {
-        node_limit: 64,
-        depth_limit: 8,
-    })
-    .expect("archive plain");
+    let new = rkyv::to_bytes::<Error>(&PositiveInteger(3)).expect("archive wrapper");
+    let old = rkyv::to_bytes::<Error>(&3_i64).expect("archive plain");
     assert_eq!(new.as_slice(), old.as_slice());
 }
 
@@ -165,9 +152,9 @@ mod text {
     #[test]
     fn queries_and_responses_round_trip_through_text() {
         for set in [
-            Set::TextBudget(budget()),
-            Set::NexusTransportTimeout(Timeout(5)),
-            Set::NexusSocket(SocketPath("/run/belief/nexus.sock".into())),
+            Set::SubscriberCapacity(64),
+            Set::GenerationRetention(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
+            git(),
         ] {
             let query = configure(set.clone());
             let text = written(&query);
@@ -190,10 +177,7 @@ mod text {
         assert_eq!(read::<Input>("Observe"), Input::Observe);
         let observed = Output::Observed(CurrentConfiguration {
             configuration_revision: ConfigurationRevision(3),
-            set_vector: vec![
-                Set::SubscriberCapacity(2),
-                Set::NexusTransportTimeout(Timeout(70)),
-            ],
+            set_vector: vec![Set::SubscriberCapacity(2), git()],
             readiness: Readiness::Ready,
         });
         assert_eq!(read::<Output>(&written(&observed)), observed);
@@ -224,11 +208,13 @@ mod text {
     fn keeper_is_absent_from_both_meta_replies() {
         let set = Set::SubscriberCapacity(211);
         assert_eq!(
-            read::<Output>("Configured.{ SubscriberCapacity.211 4 Awaiting.[ { TextBudget None } { NexusSocket None } ] }"),
+            read::<Output>("Configured.{ SubscriberCapacity.211 4 Awaiting.[ { MetaPeers None } { GitExecutable None } ] }"),
             configured(set)
         );
         assert_eq!(
-            read::<Output>("ConfigureRefused.Invalid.{ { NexusSocket None } «empty socket path» }"),
+            read::<Output>(
+                "ConfigureRefused.Invalid.{ { SubscriberCapacity None } «must be positive» }"
+            ),
             invalid()
         );
     }
@@ -240,16 +226,38 @@ mod text {
 
     #[test]
     fn scalar_wrappers_write_the_text_of_plain_scalars() {
-        #[derive(datom_codec::Datomizable, datom_codec::Compositional)]
-        struct PlainBudget {
-            node_limit: i64,
-            depth_limit: i64,
+        assert_eq!(written(&PositiveInteger(3)), written(&3_i64));
+        assert_eq!(
+            read::<PositiveInteger>(&written(&3_i64)),
+            PositiveInteger(3)
+        );
+    }
+
+    #[test]
+    fn the_previous_transport_settings_are_not_configuration() {
+        for set in [
+            "NexusFrameCapacity.128",
+            "NexusTransportTimeout.5",
+            "NexusSocket./run/example",
+            "MetaNexusSocket./run/meta-example",
+            "CallTimeout.5",
+            "OutputLimit.128",
+            "TextBudget.{ 128 4 }",
+            "TranslatorFrameCapacity.128",
+            "TranslatorTransportTimeout.5",
+        ] {
+            let mut budget = ReadBudget {
+                remaining: 4096,
+                reader: ReaderBudget::try_from(4096usize).unwrap(),
+                depth: 0,
+                maximum_depth: 64,
+            };
+            assert!(
+                Potential::<Input>::from(format!("Configure.{{ None {set} }}").as_str())
+                    .actualize(&mut budget)
+                    .is_err(),
+                "{set}"
+            );
         }
-        let plain = PlainBudget {
-            node_limit: 64,
-            depth_limit: 8,
-        };
-        assert_eq!(written(&budget()), written(&plain));
-        assert_eq!(read::<Budget>(&written(&plain)), budget());
     }
 }

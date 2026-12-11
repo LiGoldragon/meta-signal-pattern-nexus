@@ -1,5 +1,26 @@
 # Upgrades
 
+## 1.4.0 to 1.5.0 — the nine dead settings leave
+
+`NexusFrameCapacity`, `NexusTransportTimeout`, `NexusSocket`,
+`MetaNexusSocket`, `CallTimeout`, `OutputLimit`, `TextBudget`,
+`TranslatorFrameCapacity` and `TranslatorTransportTimeout` leave `SettingName`
+and `Set`. Their types go with them: `Timeout`, `ByteLimit`, `NodeLimit`,
+`DepthLimit`, `Budget` and `SocketPath`. At 1.4.x none of the nine values
+chose how anything ran: the serving takes the admission, the text limits and the
+sockets from the bootstrap and the place, and the translator dials its place's
+sockets. Their presence still had two effects that observers could see, and
+both end here. Readiness waited until every one of them was set, and every
+emission checked the carried ones, so an invalid value failed every emission.
+`GitExecutable` is the one value the translator runs by. An emission carries it
+alone, so `TranslatorConfiguration` leaves too.
+
+`Set`'s variants after `GenerationRetention` change their discriminant:
+`GitExecutable` moves from 16 to 7. A `Set` archived by 1.4.0 is not read as a
+1.5.0 `Set`. A consumer that stores `Set` keeps the 1.4.0 types frozen to read
+its old store, and upgrades the store on open. The Datom text of the nine is
+no longer read. The digest moves.
+
 ## 1.3.3 to 1.4.0 — no keeper; on Signal 13 and Signal Belief 0.8.0
 
 `Keeper` leaves the contract. `ConfiguredState` is `{ Set
