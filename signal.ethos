@@ -4,11 +4,10 @@ Signal
   :translator:[ Caller PeerBinding PeerId ] ]       ; imports
 [ Configure.ConfigureRequest                         ; inputs: set one field; an expected revision makes it conditional
   Observe ]                                          ;   or read the configuration back
-[ Configured.ConfiguredState                         ; outputs: the one coherent configuration revision
-  ConfigureRefused.ConfigurationRefusal
-  Observed.CurrentConfiguration ]
-[ Keeper.[ Nexus Translator ]                        ; types
-  ConfigurationRevision.Integer
+[ Configured.ConfiguredState                         ; outputs: each input's own answer, in the inputs' order,
+  Observed.CurrentConfiguration                      ;   then the refusal of a Configure
+  ConfigureRefused.ConfigurationRefusal ]
+[ ConfigurationRevision.Integer                      ; types
   SettingName.[ SubscriberCapacity OrdinaryPeers MetaPeers HarnessLayouts PlacementDefaults GenerationRetention
                 NexusFrameCapacity NexusTransportTimeout NexusSocket MetaNexusSocket
                 CallTimeout OutputLimit TextBudget TranslatorFrameCapacity
@@ -53,10 +52,10 @@ Signal
         TranslatorTransportTimeout.Timeout
         GitExecutable.ExecutablePath ]
   ConfigureRequest.{ Option<ConfigurationRevision> Set } ; None is unconditional; Some is compare-and-set
-  ConfiguredState.{ Set Keeper ConfigurationRevision Readiness }
+  ConfiguredState.{ Set ConfigurationRevision Readiness }
   TranslatorConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness }
   CurrentConfiguration.{ ConfigurationRevision ⟦ Set ⟧ Readiness } ; every value set, each as the Set that sets it
-  Invalid.{ Keeper SettingAddress String }
+  Invalid.{ SettingAddress String }
   StaleRevision.{ Option<ConfigurationRevision> ConfigurationRevision }
   ConfigurationRefusal.[ Invalid
                          StaleRevision

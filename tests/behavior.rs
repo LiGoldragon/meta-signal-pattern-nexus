@@ -2,7 +2,7 @@
 
 use meta_signal_belief_nexus::{
     Budget, ByteLimit, ConfigurationRefusal, ConfigurationRevision, ConfigureRequest,
-    ConfiguredState, DepthLimit, Input, Keeper, NodeLimit, Output, Readiness, Set, SettingAddress,
+    ConfiguredState, DepthLimit, Input, Invalid, NodeLimit, Output, Readiness, Set, SettingAddress,
     SettingName, SocketPath, Timeout,
 };
 use rkyv::rancor::Error;
@@ -25,7 +25,6 @@ fn configure(set: Set) -> Input {
 fn configured(set: Set) -> Output {
     Output::Configured(ConfiguredState {
         set,
-        keeper: Keeper::Translator,
         configuration_revision: ConfigurationRevision(4),
         readiness: Readiness::Awaiting(vec![
             SettingAddress {
@@ -49,6 +48,16 @@ fn caller() -> translator::Caller {
 
 fn refused() -> Output {
     Output::ConfigureRefused(ConfigurationRefusal::NotAuthorized(caller()))
+}
+
+fn invalid() -> Output {
+    Output::ConfigureRefused(ConfigurationRefusal::Invalid(Invalid {
+        setting_address: SettingAddress {
+            setting_name: SettingName::NexusSocket,
+            setting_key_option: None,
+        },
+        string: "empty socket path".into(),
+    }))
 }
 
 #[test]
@@ -76,12 +85,41 @@ fn queries_and_responses_restore_through_validated_signal() {
             response
         );
     }
-    let archived = refused().signalize().expect("archive refusal");
+    for refusal in [refused(), invalid()] {
+        let archived = refusal.signalize().expect("archive refusal");
+        assert_eq!(
+            Signal::<Output>::from(archived.bytes().to_vec())
+                .restore()
+                .unwrap(),
+            refusal
+        );
+    }
+}
+
+#[test]
+fn the_generated_observe_operation_answers_with_the_current_configuration() {
+    use meta_signal_belief_nexus::{Answerable, Answering, CurrentConfiguration};
+
+    struct Reading(CurrentConfiguration);
+
+    impl Answering for Reading {
+        fn configure(&self, _: &ConfigureRequest) -> Result<ConfiguredState, Output> {
+            Err(refused())
+        }
+
+        fn observe(&self) -> Result<CurrentConfiguration, Output> {
+            Ok(self.0.clone())
+        }
+    }
+
+    let current = CurrentConfiguration {
+        configuration_revision: ConfigurationRevision(4),
+        set_vector: vec![Set::SubscriberCapacity(211)],
+        readiness: Readiness::Ready,
+    };
     assert_eq!(
-        Signal::<Output>::from(archived.bytes().to_vec())
-            .restore()
-            .unwrap(),
-        refused()
+        Input::Observe.answer(&Reading(current.clone())),
+        Output::Observed(current)
     );
 }
 
@@ -183,13 +221,26 @@ mod text {
     }
 
     #[test]
+    fn keeper_is_absent_from_both_meta_replies() {
+        let set = Set::SubscriberCapacity(211);
+        assert_eq!(
+            read::<Output>("Configured.{ SubscriberCapacity.211 4 Awaiting.[ { TextBudget None } { NexusSocket None } ] }"),
+            configured(set)
+        );
+        assert_eq!(
+            read::<Output>("ConfigureRefused.Invalid.{ { NexusSocket None } «empty socket path» }"),
+            invalid()
+        );
+    }
+
+    #[test]
     fn translator_identity_in_a_refusal_round_trips_through_text() {
         assert_eq!(read::<Output>(&written(&refused())), refused());
     }
 
     #[test]
     fn scalar_wrappers_write_the_text_of_plain_scalars() {
-        #[derive(datom_codec::Datomizable, datom_codec::Composing)]
+        #[derive(datom_codec::Datomizable, datom_codec::Compositional)]
         struct PlainBudget {
             node_limit: i64,
             depth_limit: i64,
