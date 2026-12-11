@@ -4,7 +4,7 @@
   "git+https://github.com/LiGoldragon/ethos-zero?rev=e6081fccf52a60b8facd8f66b79f733f5e093689#36.0.0": "1y2d0jm5gmblnh9k1r2bpbz2fkjimd47vyk781npwv2gzrd9yd60",
   "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#0.14.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
   "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#0.37.0": "0cdzr3dnm2d98scy3ycqqaschagxfh50gdzjn7yb6wvm4nldg2y0",
-  "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=5cef07c5329995411165590b461a3b297e6e2876#0.8.0": "0p1crd92pb9czx4wic0mn0kfg8mv6fis6a3zqc76jm78x9g07r6i",
+  "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=811459ff25600bfae291b9bf6d8606fff3f218e6#0.9.0": "0sdldy98807ly8r9y8mpq2m95cwnjdhyy08l5qib9xwc35mh3x9d",
   "git+https://github.com/LiGoldragon/signal?rev=5864ab82392be20e01708a01c92c2e3638c49461#13.0.0": "0l62da43mmlclav0r9kwhbiy3kxxz1qx2hy3wn88v409s6381h8g",
   "git+https://github.com/LiGoldragon/translator?rev=6b01be2eb78e46729713402af86c01f79ad037b5#0.9.0": "18bdlj2n4wy8p4frvrq1g4vp68gf5fmlb68nhnvxcqxr5vx0bwij"
 }

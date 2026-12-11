@@ -1,5 +1,14 @@
 # Upgrades
 
+## 1.5.0 to 1.5.1 — the ordinary contract 0.9.0
+
+`signal.ethos` is unchanged, so the meta schema, its archive and its Datom text
+are unchanged. The contract takes signal-belief-nexus 0.9.0 (811459ff), whose
+module source is a repository or a directory. The `PeerList`, `RelativePath`,
+`ExecutablePath`, `Harness`, `Kind` and `Placement` it imports from the ordinary
+contract are then the same Rust types the 1.6.0 runtime uses. A consumer repins
+with the ordinary contract, so that its graph holds one `signal-belief-nexus`.
+
 ## 1.4.0 to 1.5.0 — the nine dead settings leave
 
 `NexusFrameCapacity`, `NexusTransportTimeout`, `NexusSocket`,
