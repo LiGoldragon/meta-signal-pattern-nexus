@@ -112,6 +112,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ethos-zero"
+version = "30.0.0"
+source = "git+https://github.com/LiGoldragon/ethos-zero?rev=b97d952#b97d9526909a1ecebf61339f5723eaca53de5dca"
+dependencies = [
+ "datom-codec",
+ "prettyplease",
+ "proc-macro2",
+ "protos",
+ "quote",
+ "rkyv",
+ "syn 3.0.5",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -185,7 +199,7 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-belief-nexus"
-version = "1.3.2"
+version = "1.3.3"
 dependencies = [
  "datom-codec",
  "protos",
@@ -213,6 +227,21 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "nexus"
+version = "0.12.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=4a7eb8de534880629dc165a1a467f271009c79aa#4a7eb8de534880629dc165a1a467f271009c79aa"
+dependencies = [
+ "datom-codec",
+ "ethos-zero 30.0.0",
+ "futures-util",
+ "protos",
+ "rkyv",
+ "signal",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -369,7 +398,7 @@ version = "11.2.0"
 source = "git+https://github.com/LiGoldragon/signal?rev=4f5cbb9#4f5cbb9322ecae7a8821439179e778d495d7804a"
 dependencies = [
  "datom-codec",
- "ethos-zero",
+ "ethos-zero 22.0.0",
  "futures-core",
  "protos",
  "rkyv",
@@ -378,10 +407,11 @@ dependencies = [
 
 [[package]]
 name = "signal-belief-nexus"
-version = "0.6.0"
-source = "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=f313c09a105fa254a2f2faec1c1e0ce446d2353d#f313c09a105fa254a2f2faec1c1e0ce446d2353d"
+version = "0.7.0"
+source = "git+https://github.com/LiGoldragon/signal-belief-nexus?rev=e739b085ca050f5b6b6d9d9150240d7191dfa77e#e739b085ca050f5b6b6d9d9150240d7191dfa77e"
 dependencies = [
  "datom-codec",
+ "nexus",
  "protos",
  "rkyv",
  "signal",
@@ -456,6 +486,15 @@ name = "tinyvec_macros"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
+
+[[package]]
+name = "tokio"
+version = "1.53.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed"
+dependencies = [
+ "pin-project-lite",
+]
 
 [[package]]
 name = "translator"

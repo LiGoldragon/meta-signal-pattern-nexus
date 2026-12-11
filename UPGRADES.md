@@ -1,5 +1,13 @@
 # Upgrades
 
+## 1.3.2 to 1.3.3 — on Signal Belief 0.7.0
+
+The ordinary contract is repinned to Signal Belief 0.7.0 (e739b08), which
+answers an emission no outcome was observed for as `Unobserved`, imported
+from nexus 0.12.0 (4a7eb8d). The meta contract itself is unchanged; a
+consumer repins both contracts together, so the graph holds one ordinary
+contract and one `nexus`.
+
 ## 1.3.1 to 1.3.2 — the plain test build is clean
 
 `CurrentConfiguration` is imported only where the Datom text tests use it, so
