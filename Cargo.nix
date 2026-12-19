@@ -243,13 +243,13 @@ rec {
       };
       "datom-codec" = rec {
         crateName = "datom-codec";
-        version = "0.40.0";
+        version = "0.41.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c";
-          sha256 = "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga";
+          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
+          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
         };
         libName = "datom_codec";
         dependencies = [
@@ -282,8 +282,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c";
-          sha256 = "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga";
+          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
+          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
         };
         procMacro = true;
         libName = "datom_codec_derive";
@@ -354,14 +354,14 @@ rec {
       };
       "ethos-zero" = rec {
         crateName = "ethos-zero";
-        version = "36.0.0";
+        version = "52.0.1";
         edition = "2024";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/ethos-zero";
-          rev = "e6081fccf52a60b8facd8f66b79f733f5e093689";
-          sha256 = "1y2d0jm5gmblnh9k1r2bpbz2fkjimd47vyk781npwv2gzrd9yd60";
+          rev = "ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405";
+          sha256 = "1304px9306jllmragg28p2vdr15xp0z5qlxf74qnwpqdhadk9mw9";
         };
         libName = "ethos_zero";
         dependencies = [
@@ -369,6 +369,10 @@ rec {
             name = "datom-codec";
             packageId = "datom-codec";
             features = [ "rkyv" ];
+          }
+          {
+            name = "fnv";
+            packageId = "fnv";
           }
           {
             name = "prettyplease";
@@ -403,6 +407,20 @@ rec {
           "default" = [ "datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
+      };
+      "fnv" = rec {
+        crateName = "fnv";
+        version = "1.0.7";
+        edition = "2015";
+        sha256 = "1hc2mcqha06aibcaza94vbi81j6pr9a1bbxrxjfhc91zin8yr7iz";
+        libPath = "lib.rs";
+        authors = [
+          "Alex Crichton <alex@alexcrichton.com>"
+        ];
+        features = {
+          "default" = [ "std" ];
+        };
+        resolvedDefaultFeatures = [ "default" "std" ];
       };
       "futures-core" = rec {
         crateName = "futures-core";
@@ -614,7 +632,7 @@ rec {
       };
       "meta-signal-belief-nexus" = rec {
         crateName = "meta-signal-belief-nexus";
-        version = "1.5.1";
+        version = "1.6.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_belief_nexus";
@@ -705,13 +723,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.14.0";
+        version = "0.18.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "b2f872e57ee40cce5c94c30b157fb161fff2140c";
-          sha256 = "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70";
+          rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b";
+          sha256 = "0537zyx84s3qch4kny2b1991wdv16pcs8f4i6pv3zay5lm8l00vv";
         };
         dependencies = [
           {
@@ -1303,14 +1321,14 @@ rec {
       };
       "signal" = rec {
         crateName = "signal";
-        version = "13.0.0";
+        version = "18.0.0";
         edition = "2024";
         links = "signal";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal";
-          rev = "5864ab82392be20e01708a01c92c2e3638c49461";
-          sha256 = "0l62da43mmlclav0r9kwhbiy3kxxz1qx2hy3wn88v409s6381h8g";
+          rev = "1ba7c856c48da8bea78868ddb0026eea5d091a16";
+          sha256 = "1pk3dfanmj7jbpah9lw90m8ph50xmd0bnc739f6ypwp2pchn2vsf";
         };
         dependencies = [
           {
@@ -1339,12 +1357,6 @@ rec {
             packageId = "thiserror";
           }
         ];
-        buildDependencies = [
-          {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
-          }
-        ];
         features = {
           "datom" = [ "dep:datom-codec" "dep:protos" ];
         };
@@ -1352,13 +1364,13 @@ rec {
       };
       "signal-belief-nexus" = rec {
         crateName = "signal-belief-nexus";
-        version = "0.9.0";
+        version = "0.10.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-belief-nexus";
-          rev = "811459ff25600bfae291b9bf6d8606fff3f218e6";
-          sha256 = "0sdldy98807ly8r9y8mpq2m95cwnjdhyy08l5qib9xwc35mh3x9d";
+          rev = "7ea482258e399bf1f570b290d89b6e186a79ebe9";
+          sha256 = "1h7swk1chqv7ng092my6s1h0ifbxmljnhxmcrwk53znh54m6s3ll";
         };
         libName = "signal_belief_nexus";
         dependencies = [
@@ -1618,13 +1630,14 @@ rec {
       };
       "translator" = rec {
         crateName = "translator";
-        version = "0.9.0";
+        version = "0.14.0";
         edition = "2021";
+        crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "6b01be2eb78e46729713402af86c01f79ad037b5";
-          sha256 = "18bdlj2n4wy8p4frvrq1g4vp68gf5fmlb68nhnvxcqxr5vx0bwij";
+          rev = "6c878ba8cc8ab7ae1de89b3a5dbd7a91f62cbcd1";
+          sha256 = "1fzsiam83jjvk2ws1q7lga9lm8iik4gza65m3dhvndygdb5w9d5s";
         };
         dependencies = [
           {
