@@ -93,7 +93,18 @@ pub struct SettingsFile(pub signal_belief_nexus::RelativePath);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct InstructionsSetting(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for InstructionsSetting {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -168,12 +179,12 @@ pub struct PlacementDefault {
 )]
 pub enum Set {
     SubscriberCapacity(i64),
-    Peer(translator::PeerBinding),
+    PeerBinding(translator::PeerBinding),
     RemovePeer(translator::PeerId),
     MetaPeers(signal_belief_nexus::PeerList),
     HarnessLayout(HarnessLayout),
     PlacementDefault(PlacementDefault),
-    GenerationRetention(RetentionPolicy),
+    RetentionPolicy(RetentionPolicy),
     GitExecutable(signal_belief_nexus::ExecutablePath),
 }
 #[rustfmt::skip]
@@ -291,8 +302,16 @@ impl Answerable for Input {
         }
     }
 }
-const ETHOS: &str = include_str!("../signal.ethos");
-
-impl signal::Contracted for Input {
-    const CONTRACT_SOURCE: &'static str = ETHOS;
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(3515677321949646489i64),
+    &[::signal_belief_nexus::DIGEST, ::translator::DIGEST],
+);
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }

@@ -4,7 +4,7 @@
   inputs = {
     base.url = "github:LiGoldragon/build-base";
     ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/fef8ebab9597d9cb4c0ddd6c4a5d8d24dd488179";
+      url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
       inputs.base.follows = "base";
     };
   };
@@ -35,7 +35,7 @@
           test-default = check "meta-signal-belief-nexus" [ "default" ];
           generated = pkgs.runCommand "meta-signal-belief-nexus-generated" { generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default; declaration = ./signal.ethos; committed = ./src/lib.rs; XDG_CONFIG_HOME = ./checks/configuration; } ''
             temporary="$(${pkgs.coreutils}/bin/mktemp -d)"
-            "$generator/bin/ethos-zero" "Generate.{ [ «$declaration» ] «$temporary» }"
+            "$generator/bin/ethos-zero" "Generate.{ [ $declaration ] $temporary }"
             generated="$(${pkgs.findutils}/bin/find "$temporary" -maxdepth 1 -name '*.rs' ! -name 'committed-generated.rs' -print -quit)"
             ${pkgs.coreutils}/bin/head -c "$(${pkgs.coreutils}/bin/stat -c %s "$generated")" "$committed" > "$temporary/committed-generated.rs"
             ${pkgs.diffutils}/bin/cmp "$generated" "$temporary/committed-generated.rs"

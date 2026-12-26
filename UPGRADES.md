@@ -1,5 +1,11 @@
 # Upgrades
 
+## 1.7.0
+
+Use Ethos Zero 54 and the ordinary contract of the same release. Generated
+greetings and the renamed configuration heads must be paired. Strings
+that can stand bare are refused in guillemets.
+
 ## 1.5.0 to 1.5.1 — the ordinary contract 0.9.0
 
 `signal.ethos` is unchanged, so the meta schema, its archive and its Datom text

@@ -27,12 +27,12 @@ Signal
   HarnessLayout.{ Harness Layout }
   PlacementDefault.{ Kind Placement }
   Set.[ SubscriberCapacity.Integer
-        Peer.PeerBinding                             ; a peer admitted to Furnish, or its binding replaced
+        PeerBinding                             ; a peer admitted to Furnish, or its binding replaced
         RemovePeer.PeerId                            ; a peer no longer admitted
         MetaPeers.PeerList
         HarnessLayout
         PlacementDefault
-        GenerationRetention.RetentionPolicy
+        RetentionPolicy
         GitExecutable.ExecutablePath ]                ; the Git the translator runs, carried in each emission
   ConfigureRequest.{ Option<ConfigurationRevision> Set } ; None is unconditional; Some is compare-and-set
   ConfiguredState.{ Set ConfigurationRevision Readiness }

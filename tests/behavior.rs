@@ -61,7 +61,7 @@ fn invalid() -> Output {
 fn queries_and_responses_restore_through_validated_signal() {
     for set in [
         Set::SubscriberCapacity(64),
-        Set::GenerationRetention(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
+        Set::RetentionPolicy(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
         git(),
     ] {
         let query = configure(set.clone());
@@ -153,7 +153,7 @@ mod text {
     fn queries_and_responses_round_trip_through_text() {
         for set in [
             Set::SubscriberCapacity(64),
-            Set::GenerationRetention(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
+            Set::RetentionPolicy(RetentionPolicy::KeepPrevious(PositiveInteger(3))),
             git(),
         ] {
             let query = configure(set.clone());
@@ -189,10 +189,10 @@ mod text {
             },
         };
         assert_eq!(
-            read::<Input>("Configure.{ None Peer.{ flow { 1000 42 } } }"),
+            read::<Input>("Configure.{ None PeerBinding.{ flow { 1000 42 } } }"),
             Input::Configure(ConfigureRequest {
                 configuration_revision_option: None,
-                set: Set::Peer(peer),
+                set: Set::PeerBinding(peer),
             })
         );
         assert_eq!(
