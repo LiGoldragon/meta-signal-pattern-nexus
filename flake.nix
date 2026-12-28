@@ -3,8 +3,8 @@
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
-    ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
+    logos-zero = {
+      url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
       inputs.base.follows = "base";
     };
   };
@@ -13,7 +13,7 @@
   # committed, so evaluation imports no derivation:
   #   nix shell github:LiGoldragon/build-base#toolchain github:LiGoldragon/build-base#crate2nix -c crate2nix generate
   outputs =
-    { self, base, ethos-zero }:
+    { self, base, logos-zero }:
     base.lib.workspaceOutputs {
       cargoNix = ./Cargo.nix;
       lintFlags = [ "-D" "warnings" "-A" "clippy::large_enum_variant" ];
@@ -33,9 +33,9 @@
         {
           # The tests under the default feature set alone.
           test-default = check "meta-signal-belief-nexus" [ "default" ];
-          generated = pkgs.runCommand "meta-signal-belief-nexus-generated" { generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default; declaration = ./signal.ethos; committed = ./src/lib.rs; XDG_CONFIG_HOME = ./checks/configuration; } ''
+          generated = pkgs.runCommand "meta-signal-belief-nexus-generated" { generator = logos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default; declaration = ./signal.logos; committed = ./src/lib.rs; XDG_CONFIG_HOME = ./checks/configuration; } ''
             temporary="$(${pkgs.coreutils}/bin/mktemp -d)"
-            "$generator/bin/ethos-zero" "Generate.{ [ $declaration ] $temporary }"
+            "$generator/bin/logos-zero" "Generate.{ [ $declaration ] $temporary }"
             generated="$(${pkgs.findutils}/bin/find "$temporary" -maxdepth 1 -name '*.rs' ! -name 'committed-generated.rs' -print -quit)"
             ${pkgs.coreutils}/bin/head -c "$(${pkgs.coreutils}/bin/stat -c %s "$generated")" "$committed" > "$temporary/committed-generated.rs"
             ${pkgs.diffutils}/bin/cmp "$generated" "$temporary/committed-generated.rs"
