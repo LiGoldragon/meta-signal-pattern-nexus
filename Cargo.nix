@@ -352,62 +352,6 @@ rec {
         };
         resolvedDefaultFeatures = [ "std" ];
       };
-      "ethos-zero" = rec {
-        crateName = "ethos-zero";
-        version = "54.0.0";
-        edition = "2024";
-        crateBin = [];
-        workspace_member = null;
-        src = pkgs.fetchgit {
-          url = "https://github.com/LiGoldragon/ethos-zero";
-          rev = "75fa8a10689914efbead641e12c85e787e719a79";
-          sha256 = "0cb64m03zm87hr1gnkhpdrhsssv0pi4xgdvk6mymf60bncvvmi8n";
-        };
-        libName = "ethos_zero";
-        dependencies = [
-          {
-            name = "datom-codec";
-            packageId = "datom-codec";
-            features = [ "rkyv" ];
-          }
-          {
-            name = "fnv";
-            packageId = "fnv";
-          }
-          {
-            name = "prettyplease";
-            packageId = "prettyplease";
-          }
-          {
-            name = "proc-macro2";
-            packageId = "proc-macro2";
-          }
-          {
-            name = "protos";
-            packageId = "protos";
-            features = [ "rkyv" ];
-          }
-          {
-            name = "quote";
-            packageId = "quote";
-          }
-          {
-            name = "rkyv";
-            packageId = "rkyv";
-            usesDefaultFeatures = false;
-            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
-          }
-          {
-            name = "syn";
-            packageId = "syn 3.0.5";
-            features = [ "full" ];
-          }
-        ];
-        features = {
-          "default" = [ "datom" ];
-        };
-        resolvedDefaultFeatures = [ "datom" "default" ];
-      };
       "fnv" = rec {
         crateName = "fnv";
         version = "1.0.7";
@@ -612,6 +556,62 @@ rec {
         };
         resolvedDefaultFeatures = [ "auxvec" "elf" "errno" "general" "ioctl" "no_std" "prctl" ];
       };
+      "logos-zero" = rec {
+        crateName = "logos-zero";
+        version = "55.0.0";
+        edition = "2024";
+        crateBin = [];
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/logos-zero";
+          rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2";
+          sha256 = "1h228m6vh4sawki0lli1421z092h9hyfcbgr6wy1yd6pihmy64jf";
+        };
+        libName = "logos_zero";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "fnv";
+            packageId = "fnv";
+          }
+          {
+            name = "prettyplease";
+            packageId = "prettyplease";
+          }
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "syn";
+            packageId = "syn 3.0.5";
+            features = [ "full" ];
+          }
+        ];
+        features = {
+          "default" = [ "datom" ];
+        };
+        resolvedDefaultFeatures = [ "datom" "default" ];
+      };
       "memoffset" = rec {
         crateName = "memoffset";
         version = "0.9.1";
@@ -632,7 +632,7 @@ rec {
       };
       "meta-signal-belief-nexus" = rec {
         crateName = "meta-signal-belief-nexus";
-        version = "1.7.1";
+        version = "1.7.2";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_belief_nexus";
@@ -723,13 +723,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "ee666a19cf9897391101625e2974cb51cc4938f5";
-          sha256 = "1nihvwna006v0n5camrz6pfw21lqhjmjn53hxg9k9kbsybdr7v89";
+          rev = "268ca5fff1772e24c367be65074f848d4f9c5206";
+          sha256 = "0gnrans7r49s2l4k218q0abisqj0mkhyx1d7i5fmqljxhanl334n";
         };
         dependencies = [
           {
@@ -770,8 +770,8 @@ rec {
         ];
         buildDependencies = [
           {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
+            name = "logos-zero";
+            packageId = "logos-zero";
           }
         ];
         devDependencies = [
@@ -1364,13 +1364,13 @@ rec {
       };
       "signal-belief-nexus" = rec {
         crateName = "signal-belief-nexus";
-        version = "0.11.0";
+        version = "0.11.2";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-belief-nexus";
-          rev = "fd55d6a466728a7f1a62bf804f1e590131c6e091";
-          sha256 = "11f75fny2a7g1n654gs8bndi6iwaxnz90czc6sii6ihfn3vc6wry";
+          rev = "23790dd91621bfd214bbfff581e16db4f9589166";
+          sha256 = "1vp420lc7glvs1j9n2sfvzjhfwr3xa4k2ffzhs3zppla0f33vav5";
         };
         libName = "signal_belief_nexus";
         dependencies = [

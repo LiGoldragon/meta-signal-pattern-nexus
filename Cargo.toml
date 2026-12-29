@@ -1,6 +1,6 @@
 [package]
 name = "meta-signal-belief-nexus"
-version = "1.7.1"
+version = "1.7.2"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -17,5 +17,5 @@ datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c6
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a", optional = true }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
-signal-belief-nexus = { git = "https://github.com/LiGoldragon/signal-belief-nexus", rev = "fd55d6a466728a7f1a62bf804f1e590131c6e091", default-features = false }
+signal-belief-nexus = { git = "https://github.com/LiGoldragon/signal-belief-nexus", rev = "23790dd91621bfd214bbfff581e16db4f9589166", default-features = false }
 translator = { git = "https://github.com/LiGoldragon/translator", rev = "a14353a7a592263e852d9ad4f0af588da82e9b62", default-features = false, features = ["unix"] }
